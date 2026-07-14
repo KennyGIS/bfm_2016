@@ -9,12 +9,20 @@ if (";${DEFINES};" MATCHES ";-DINCLUDE_MACROPHYT;" )
 endif()
 
 if(DEFINED ENV{GOTM_BUILD_DIR})
-	set(GOTM_BUILD_DIR $ENV{GOTM_BUILD_DIR})
+	set(GOTM_BUILD_DIR "$ENV{GOTM_BUILD_DIR}")
+        message("GOTM build directory : ${GOTM_BUILD_DIR}")
 else()
-	set(GOTM_BUILD_DIR "/export/lv6/user/anunes/home/build/_gotm")
+	set(GOTM_BUILD_DIR "$ENV{HOME}/home/build/gotm")
+        message("GOTM_BUILD_DIR not found. Using fallback $ENV{HOME}/home/build/gotm")
 endif()
-message(STATUS GOTM_BUILD_DIR= ${GOTM_BUILD_DIR})
 
+if(NOT EXISTS "${GOTM_BUILD_DIR}/modules")
+    message(FATAL_ERROR "GOTM_BUILD_DIR is invalid: ${GOTM_BUILD_DIR}/modules not found")
+  endif()
+
+  if(NOT EXISTS "${GOTM_BUILD_DIR}/bfm_src")
+    message(FATAL_ERROR "GOTM_BUILD_DIR is invalid: ${GOTM_BUILD_DIR}/bfm_src not found")
+  endif()
 
 include_directories("${GOTM_BUILD_DIR}/modules" "${GOTM_BUILD_DIR}/bfm_src")
 

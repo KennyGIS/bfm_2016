@@ -8,11 +8,18 @@ include(${BFM_BASE}/src/IncludeOptions.txt OPTIONAL)
 add_definitions( ${DEFINES} ) 
 
 if(DEFINED ENV{GOTM_BUILD_DIR})
-	set(GOTM_BUILD_DIR $ENV{GOTM_BUILD_DIR})
+	set(GOTM_BUILD_DIR "$ENV{GOTM_BUILD_DIR}")
 	message(STATUS a)
+        message("GOTM_BUILD_DIR : ${GOTM_BUILD_DIR}")
 else()
-	set(GOTM_BUILD_DIR "/export/lv6/user/anunes/home/build/_gotm")
+	set(GOTM_BUILD_DIR "$ENV{HOME}/home/build/gotm")
 	message(STATUS b)
+        message("GOTM_BUILD_DIR not found. Using fallback : $ENV{HOME}/home/build/gotm")
+endif()
+
+
+if(NOT EXISTS "${GOTM_BUILD_DIR}/modules")
+        message(FATAL_ERROR "GOTM_BUILD_DIR is invalid: ${GOTM_BUILD_DIR}/modules not found")
 endif()
 message(STATUS GOTM_BUILD_DIR= ${GOTM_BUILD_DIR})
 

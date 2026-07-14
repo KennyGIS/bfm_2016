@@ -150,15 +150,20 @@
       jlen = jh-jl+1
       STDERR "read_restart_ncdf: subdomain file"
    else
-      ioff_0=(ioff-imax*(ioff/imax));joff_0=(joff-jmax*(joff/jmax))
-      ioff_l=ioff-ioff_0;            joff_l=joff-joff_0
+      ioff_0=(ioff-imax*(ioff/imax))
+      joff_0=(joff-jmax*(joff/jmax))
+      LEVEL1 "joff/jmax",joff/jmax
+      ioff_l=ioff-ioff_0
+      joff_l=joff-joff_0
+      LEVEL1 "jmax,joff,joff_0,joff_l",jmax,joff,joff_0,joff_l      
 !possibility to use "old" netcdf restart files...
       if (ioff_0_from_file .eq.-9999) then
          ioff_0=0;joff_0=0
          joff_l=jmax*(joff/jmax+1)
          if (joff.le.0) then
-           joff_l=0
+            joff_l=0
          endif
+         LEVEL1 "joff_l",joff_l
       else
 !       [ij]off_0 : relative difference of position the sw-corner of the
 !                          subdomain in the sw corner of the domain.
