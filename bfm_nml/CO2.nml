@@ -57,7 +57,10 @@
 
 &CO2_parameters
 MethodCalcCO2=2
-pCO2_air = 0.000365,
+pCO2_air = 0.0003953900,
+use_river_alkalinity_lookup = .true.,
+river_alkalinity_lookup = 'river_alkalinity_lookup.dat',
+p_river_O3h_fallback = 0.0,
 /
 !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 !END namelist

@@ -12,7 +12,7 @@
 
 !
 ! !INTERFACE
-  SUBROUTINE CalcRiverConcentration(mode,kmax,numc,ETW,cc_old_river,cc_river)
+  SUBROUTINE CalcRiverConcentration(mode,kmax,numc,ETW,cc_old_river,cc_river,river_name,river_conc)
 !
 ! !USES:
 
@@ -24,6 +24,9 @@
   use mem, ONLY: ppO3c,ppO3h,ppN4n,ppN3n,ppR6c,ppR6p,ppR6n,ppN1p, &
                  ppB1c,ppBac,ppR9x
   use mem_Param,ONLY:p_qR6cQ9x
+#ifdef INCLUDE_PELCO2
+  use mem_CO2,ONLY:GetRiverAlkalinityFallback
+#endif
 !
 ! !AUTHORS
 !   P. Ruardij
@@ -58,18 +61,33 @@
   real(RLEN),intent(IN)      :: ETW(1:kmax)
   real(RLEN),intent(IN)      :: cc_old_river(1:kmax,1:numc)
   real(RLEN),intent(INOUT)   :: cc_river(1:kmax,1:numc)
+  character(len=*),intent(IN):: river_name
+  real(RLEN),intent(OUT),optional :: river_conc
   !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   ! external functions
   !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
    real(RLEN)               :: ERHO(1:kmax)
    real(RLEN)               :: ESW(1:kmax)
+   real(RLEN)               :: river_o3h
+   logical                  :: river_o3h_found
 
 #ifdef INCLUDE_PELCO2
 
    if ( mode.eq.0) return
    select case (mode)
      case ( ppO3h)
+       call GetRiverAlkalinityFallback(river_name,river_o3h,river_o3h_found)
+       if (river_o3h_found) then
+         river_o3h=max(0.0_RLEN,river_o3h)
+       else
+         river_o3h=0.0_RLEN
+       endif
+       if (present(river_conc)) then
+         river_conc=river_o3h
+       else
+         cc_river(:,ppO3h)=river_o3h
+       endif
      case ( ppO3c)
        ERHO=1027.0;
        ESW=0.3;

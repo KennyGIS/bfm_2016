@@ -411,7 +411,7 @@
   end interface
 
   INTERFACE
-  SUBROUTINE CalcRiverConcentration(mode,kmax,numc,ETW,cc_old_river,cc_river)
+  SUBROUTINE CalcRiverConcentration(mode,kmax,numc,ETW,cc_old_river,cc_river,river_name,river_conc)
   use global_mem, ONLY:RLEN
   IMPLICIT NONE
   integer,intent(IN)         :: mode
@@ -420,6 +420,8 @@
   real(RLEN),intent(IN)      :: ETW(1:kmax)
   real(RLEN),intent(IN)      :: cc_old_river(1:kmax,1:numc)
   real(RLEN),intent(INOUT)   :: cc_river(1:kmax,1:numc)
+  character(len=*),intent(IN):: river_name
+  real(RLEN),intent(OUT),optional :: river_conc
   end SUBROUTINE CalcRiverConcentration
   end INTERFACE
 
